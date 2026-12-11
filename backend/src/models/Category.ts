@@ -1,0 +1,31 @@
+import { Model, DataTypes } from "sequelize";
+import sequelizeConnection from "../conf/sequelize.connection.ts";
+
+const sequelize = sequelizeConnection.getSequelize();
+
+interface ICategory extends Model {
+    id: number,
+    name: string,
+    description: string
+}
+
+const Category = sequelize.define<ICategory>(
+    "Category",
+    {
+        id: {
+            type: DataTypes.INTEGER,
+            primaryKey: true,
+            autoIncrement: true,
+        },
+        name: {
+            type: DataTypes.STRING,
+            allowNull: false,
+        },
+        description: {
+            type:  DataTypes.STRING,
+            allowNull: false,
+        }
+    }
+);
+
+export default Category;
